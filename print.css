@@ -1,0 +1,32 @@
+@page {
+  margin: 15mm;
+}
+body,
+[data-theme="light"] body {
+  --bg: white;
+  --ink: #101623;
+  --muted: #1f2b3a;
+  --accent: #1f2b3a;
+  --line: #c0c5ce;
+  color-scheme: light;
+}
+body > header,
+.orbits,
+.actions,
+.work .media,
+dialog,
+.skip {
+  display: none;
+}
+.hero .system {
+  min-height: auto;
+  display: block;
+}
+.hero,
+.wrap {
+  width: 100%;
+}
+.work article,
+.bio {
+  break-inside: avoid;
+}

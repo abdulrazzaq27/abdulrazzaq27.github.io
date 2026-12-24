@@ -1,0 +1,21 @@
+{% assign item = include.project %}
+<article>
+  <a class="media" href="{{ item.url | relative_url }}" data-case="case-{{ item.slug }}" aria-label="{{ item.title | escape }} case study">
+    {% if item.image %}
+    <img loading="lazy" src="{{ item.image | prepend: '/assets/' | relative_url }}" alt="{{ item.alt | escape }}" width="{{ item.width }}" height="{{ item.height }}">
+    {% else %}
+    <span class="quote">{{ item.tagline }}</span>
+    {% endif %}
+  </a>
+  <div class="details">
+    <div class="category">{{ item.category }} / {{ item.status }}</div>
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.description }}</p>
+    <div class="project-links">
+      <a href="{{ item.url | relative_url }}" data-case="case-{{ item.slug }}" aria-label="{{ item.title | escape }} case study">
+        Case study {% include icon.html name="out" %}
+      </a>
+      {% include project-links.html item=item %}
+    </div>
+  </div>
+</article>

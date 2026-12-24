@@ -1,0 +1,23 @@
+{% assign item = include.project %}
+<dialog id="case-{{ item.slug }}" aria-labelledby="title-{{ item.slug }}">
+  <div class="modal-bar">
+    <span>Project notes</span>
+    <form method="dialog">
+      <button autofocus aria-label="Close case study">×</button>
+    </form>
+  </div>
+  <div class="notes">
+    <p class="tag">{{ item.category }} · {{ item.status }}</p>
+    <h2 id="title-{{ item.slug }}">{{ item.title }}</h2>
+    <p>{{ item.description }}</p>
+    <p class="stack">{{ item.stack }}</p>
+    <div class="project-links">
+      <a href="{{ item.url | relative_url }}">Open full case study {% include icon.html name="out" %}</a>
+      {% include project-links.html item=item %}
+    </div>
+    {% if item.image %}
+    <img loading="lazy" src="{{ item.image | prepend: '/assets/' | relative_url }}" alt="{{ item.alt | escape }}" width="{{ item.width }}" height="{{ item.height }}">
+    {% endif %}
+    {{ item.content | markdownify }}
+  </div>
+</dialog>

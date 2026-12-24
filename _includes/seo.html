@@ -1,0 +1,53 @@
+{% if site.google_site_verification %}
+<meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">
+{% endif %}
+<meta property="og:title" content="{{ title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:type" content="{% if page.collection == 'projects' %}article{% else %}profile{% endif %}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:image" content="{{ '/assets/preview.png' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.name }} — {{ site.role }} in {{ site.location }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title | escape }}">
+<meta name="twitter:description" content="{{ page.description | escape }}">
+<meta name="twitter:image" content="{{ '/assets/preview.png' | absolute_url }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#person",
+      "name": {{ site.name | jsonify }},
+      "jobTitle": {{ site.role | jsonify }},
+      "url": "{{ site.url }}/",
+      "image": "{{ site.url }}/assets/abdul.webp",
+      "homeLocation": {"@type": "Place", "name": {{ site.location | jsonify }}},
+      "sameAs": [{{ site.github_profile | jsonify }}, {{ site.linkedin | jsonify }}]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "name": {{ site.name | jsonify }},
+      "url": "{{ site.url }}/",
+      "publisher": {"@id": "{{ site.url }}/#person"}
+    },
+    {
+      {% if page.collection == 'projects' %}
+      "@type": "Article",
+      "headline": {{ title | jsonify }},
+      "author": {"@id": "{{ site.url }}/#person"},
+      {% else %}
+      "@type": "ProfilePage",
+      "mainEntity": {"@id": "{{ site.url }}/#person"},
+      {% endif %}
+      "url": "{{ page.url | absolute_url }}",
+      "description": {{ page.description | jsonify }},
+      "isPartOf": {"@id": "{{ site.url }}/#website"}
+    }
+  ]
+}
+</script>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign title = page.title %}
+  {% if page.collection == 'projects' %}
+    {% assign title = page.title | append: ' – ' | append: page.category | append: ' | ' | append: site.name %}
+  {% endif %}
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  {% if page.noindex %}
+  <meta name="robots" content="noindex">
+  {% else %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% include seo.html %}
+  {% endif %}
+  <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/geist.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('orbit-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/orbit.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/print.css' | relative_url }}" media="print">
+  <script defer src="{{ '/script.js' | relative_url }}"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  {% include header.html %}
+  <main id="main" tabindex="-1">
+    {{ content }}
+  </main>
+  {% if page.url != '/' %}
+  <footer class="wrap">
+    <a href="{{ '/' | relative_url }}">Portfolio home {% include icon.html name="out" %}</a>
+  </footer>
+  {% endif %}
+</body>
+</html>
