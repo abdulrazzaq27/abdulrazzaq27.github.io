@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<article class="wrap case">
+  <a class="text-link" href="/#projects">{% include icon.html name="back" %} All projects</a>
+  <p class="note">{{ page.category }} · {{ page.status }}</p>
+  <h1>{{ page.title }}</h1>
+  <p class="lead">{{ page.description }}</p>
+  <div class="stack">{{ page.stack }}</div>
+  {% if page.demo or page.repo %}
+  <div class="project-links">{% include project-links.html item=page %}</div>
+  {% endif %}
+  {% if page.image %}
+  <figure class="{{ page.slug }}"><img width="{{ page.width }}" height="{{ page.height }}" src="/assets/{{ page.image }}" alt="{{ page.alt }}"></figure>
+  {% endif %}
+  <div class="prose">{{ content }}</div>
+  <aside>
+    <h2>More projects</h2>
+    {% assign projects = site.projects | sort: 'order' %}
+    {% for project in projects %}
+      {% unless page.url == project.url %}
+      <a href="{{ project.url }}">{{ project.title }} {% include icon.html name="out" %}</a>
+      {% endunless %}
+    {% endfor %}
+  </aside>
+</article>

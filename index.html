@@ -1,440 +1,102 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abdul Razzaq - Software Engineer | AI Engineer</title>
-    <meta name="description"
-        content="Portfolio of Abdul Razzaq Software Engineer and AI Engineer building production-ready MERN web apps, RAG pipelines, and AI-integrated systems.">
-    <!-- SF Pro loaded via system font stack in CSS — no external font needed -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-    <div class="ambient-bg">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
+---
+layout: default
+title: Abdul Razzaq | Software Engineer & Full-Stack Developer
+description: Abdul Razzaq is a full-stack software engineer in Hyderabad, India. Explore his work on Docent, SPARK and Forklore, read case studies and download his résumé.
+---
+<section class="wrap hero" id="home" data-url="{{ site.url }}">
+  <div>
+    <div class="meta">
+      <span class="availability">Open to work</span>
+      <span>{% include icon.html name="pin" %} {{ site.location }}</span>
     </div>
+    <h1>{{ site.name }}<span aria-hidden="true">.</span></h1>
+    <p class="role">{{ site.role }}</p>
+    <p class="lead">I build web apps and APIs, from voice simulations for medical students to finance tools for startups.</p>
+    <div class="links">
+      <a href="#projects" class="button primary">View projects {% include icon.html name="down" %}</a>
+      {% include resume.html %}
+      <div class="social">{% include links.html %}</div>
+    </div>
+  </div>
+  {% include portrait.html %}
+</section>
 
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#home" class="logo">Abdul<span>Razzaq</span></a>
-            <div class="nav-links" id="nav-links">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#education" class="nav-link">Education</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </div>
-            <div class="nav-actions">
-                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
-                    <i class="fas fa-moon" id="theme-icon"></i>
-                </button>
-                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
+<section class="wrap block" id="projects">
+  <div class="section-head">
+    <h2>Selected projects</h2>
+    <a class="text-link" href="{{ site.github_profile }}?tab=repositories">All repositories {% include icon.html name="out" %}</a>
+  </div>
+  <div class="projects">
+    {% assign projects = site.projects | sort: 'order' %}
+    {% for project in projects %}
+    <article class="{{ project.slug }}">
+      <a class="feature" href="{{ project.url }}">
+        <div class="project-label">
+          <h3>{{ project.title }}</h3>
+          {% include icon.html name="out" %}
         </div>
-    </nav>
+        {% if project.image %}
+        <img loading="lazy" src="/assets/{{ project.image }}" alt="{{ project.alt }}" width="{{ project.width }}" height="{{ project.height }}">
+        {% else %}
+        <p>{{ project.tagline }}</p>
+        <span class="note">{{ project.category }} · {{ project.status }}</span>
+        {% endif %}
+      </a>
+      <p>{{ project.description }}</p>
+      <div class="stack">{{ project.stack }}</div>
+      <div class="project-links">
+        <a class="text-link" href="{{ project.url }}" aria-label="{{ project.title }} case study">Case study {% include icon.html name="out" %}</a>
+        {% include project-links.html item=project %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
-    <main>
+<section class="wrap block split" id="experience">
+  <h2>Experience</h2>
+  <div>
+    <div class="section-head">
+      <h3>CloveCI</h3>
+      <span class="note"><time datetime="2025-12">Dec 2025</time> – Present</span>
+    </div>
+    <p class="subtitle">Backend Engineer · Contributor</p>
+    <p>I contribute to the backend of Forklore, a collaborative fiction platform. Readers can write their own versions of a story while keeping the original authors credited as the story branches.</p>
+    <a class="text-link" href="https://cloveci.com/#credits">CloveCI collaborator credits {% include icon.html name="out" %}</a>
+  </div>
+</section>
 
-        <!-- HERO -->
-        <section id="home" class="hero">
-            <div class="container">
-                <div class="hero-flex">
-                    <div class="hero-content">
-                        <!-- <div class="hero-badge">
-                            <span class="badge-dot"></span>
-                            Available for opportunities
-                        </div> -->
-                        <h1>I'm <span class="gradient-text">Abdul Razzaq</span>,<br>Software Engineer <span class="title-sep">|</span> AI Engineer</h1>
-                        <p class="hero-subtitle">CS undergraduate building production-ready MERN systems from real-time dashboards and REST APIs to AI-integrated pipelines and bot automations.</p>
+<section class="wrap block split" id="skills">
+  <h2>Technical skills</h2>
+  <dl>
+    {% for row in site.data.skills %}
+    <div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
 
-                        <div class="hero-stats">
-                            <div class="stat-item">
-                                <div class="stat-number">5+</div>
-                                <div class="stat-label">Production Projects</div>
-                            </div>
-                            <div class="stat-divider"></div>
-                            <div class="stat-item">
-                                <div class="stat-number">15+</div>
-                                <div class="stat-label">REST APIs Built</div>
-                            </div>
-                            <div class="stat-divider"></div>
-                            <div class="stat-item">
-                                <div class="stat-number">8.1</div>
-                                <div class="stat-label">CGPA (CS, 2027)</div>
-                            </div>
-                            <div class="stat-divider"></div>
-                            <a href="https://leetcode.com/u/abdulrazzaq27/" target="_blank" rel="noopener noreferrer" class="stat-item stat-item-link" title="View LeetCode Profile (150+ Problems Solved)">
-                                <div class="stat-number stat-leetcode">150+</div>
-                                <div class="stat-label">LeetCode Solved &nearr;</div>
-                            </a>
-                        </div>
+<section class="wrap block split" id="about">
+  <h2>About me</h2>
+  <div>
+    <p>I’m a software engineer based in {{ site.location }}. I like working on the parts of a product where a small decision changes someone’s day. If two people send the same receipt, for example, a founder should still see one expense.</p>
+    <p>That kind of problem takes me from the database to the interface. I’m especially interested in real-time collaboration, developer tools and AI features that let people check the result.</p>
+  </div>
+</section>
 
-                        <div class="hero-btns">
-                            <a href="#projects" class="btn btn-primary"><i class="fas fa-layer-group"></i> View Projects</a>
-                            <div class="hero-social-links">
-                                <a href="https://www.linkedin.com/in/abdulrazzaq27" target="_blank" rel="noopener noreferrer" class="hero-icon-btn" aria-label="LinkedIn" title="LinkedIn">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                                <a href="https://github.com/abdulrazzaq27" target="_blank" rel="noopener noreferrer" class="hero-icon-btn" aria-label="GitHub" title="GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                                <a href="mailto:arrazzaq7860@gmail.com" class="hero-icon-btn" aria-label="Gmail" title="Gmail: arrazzaq7860@gmail.com">
-                                    <i class="fas fa-envelope"></i>
-                                </a>
-                                <a href="https://leetcode.com/u/abdulrazzaq27/" target="_blank" rel="noopener noreferrer" class="hero-icon-btn hero-leetcode-btn" aria-label="LeetCode Profile (150+ Solved)" title="LeetCode (150+ Problems Solved)">
-                                    <svg class="leetcode-icon" width="20" height="20" viewBox="0 0 24 24" fill="#FFA116"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+<section class="wrap block split" id="education">
+  <h2>Education</h2>
+  <div>
+    <h3>B.Tech in Computer Science and Engineering</h3>
+    <p>Muffakham Jah College of Engineering and Technology<br>Osmania University</p>
+    <span class="note">Expected graduation · <time datetime="2027-06">June 2027</time></span>
+  </div>
+</section>
 
-                    <div class="hero-image-wrap">
-                        <div class="hero-image-ring">
-                            <img src="./Abdul.png" alt="Abdul Razzaq" class="hero-profile-img">
-                        </div>
-                        <div class="hero-img-glow"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-grid"></div>
-        </section>
-
-        <!-- ABOUT -->
-        <section id="about" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-tag">About Me</div>
-                    <h2 class="section-title">Crafting reliable systems, <span class="gradient-text">one layer at a time</span></h2>
-                </div>
-                <div class="about-grid about-grid-2">
-                    <div class="about-card glass-panel">
-                        <div class="about-icon-wrap"><i class="fas fa-bolt"></i></div>
-                        <h3>Production Focus</h3>
-                        <p>Built and deployed production systems featuring RAG pipelines, real-time WebSockets, and bot-based integrations. I take ownership from architecture to CI/CD deployment on AWS, Vercel, and Railway.</p>
-                    </div>
-                    <div class="about-card glass-panel">
-                        <div class="about-icon-wrap"><i class="fas fa-brain"></i></div>
-                        <h3>AI &amp; Integrations</h3>
-                        <p>Integrated Telegram &amp; WhatsApp bots with AI-assisted document extraction, OCR.Space, pgvector semantic search, and RAG planners &mdash; bridging backend infrastructure with intelligent automation.</p>
-                    </div>
-                </div>
-
-                <!-- LeetCode 150+ Problems Highlight -->
-                <div class="about-leetcode-highlight glass-panel">
-                    <div class="about-leetcode-icon-box">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="#FFA116"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
-                    </div>
-                    <div class="about-leetcode-content">
-                        <h4>Data Structures &amp; Problem Solving</h4>
-                        <p>Solved <strong>more than 150 problems on LeetCode</strong>, continually sharpening algorithmic intuition, time/space optimization, and scalable coding practices.</p>
-                    </div>
-                    <a href="https://leetcode.com/u/abdulrazzaq27/" target="_blank" rel="noopener noreferrer" class="about-leetcode-btn">
-                        View LeetCode <i class="fas fa-arrow-up-right-from-square"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- SKILLS -->
-        <section id="skills" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-tag">Technical Skills</div>
-                    <h2 class="section-title">My <span class="gradient-text">Tech Arsenal</span></h2>
-                </div>
-                <div class="skills-layout">
-
-                    <div class="skill-group">
-                        <div class="skill-group-label"><i class="fas fa-laptop-code"></i> Languages</div>
-                        <div class="skill-pills">
-                            <span class="skill-pill"><i class="fab fa-js"></i> JavaScript</span>
-                            <span class="skill-pill"><i class="devicon-typescript-plain"></i> TypeScript</span>
-                            <span class="skill-pill"><i class="fab fa-python"></i> Python</span>
-                            <span class="skill-pill"><i class="fas fa-database"></i> SQL</span>
-                            <span class="skill-pill">C++</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-group">
-                        <div class="skill-group-label"><i class="fas fa-layer-group"></i> Frontend</div>
-                        <div class="skills-icon-grid">
-                            <div class="skill-card"><div class="skill-icon"><i class="fab fa-html5" style="color:#e34c26"></i></div><span>HTML5</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="fab fa-css3-alt" style="color:#264de4"></i></div><span>CSS3</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="devicon-react-original" style="color:#61dafb"></i></div><span>React</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="devicon-redux-original" style="color:#764abc"></i></div><span>Redux</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="devicon-tailwindcss-original" style="color:#38bdf8"></i></div><span>Tailwind</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="fas fa-mobile-screen" style="color:#c8a96e"></i></div><span>Responsive</span></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-group">
-                        <div class="skill-group-label"><i class="fas fa-server"></i> Backend</div>
-                        <div class="skills-icon-grid">
-                            <div class="skill-card"><div class="skill-icon"><i class="fab fa-node" style="color:#339933"></i></div><span>Node.js</span></div>
-                            <div class="skill-card">
-                                <div class="skill-icon">
-                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="color: var(--text-primary);"><path d="M24 10.638v2.724h-3.902c-.067 1.83-1.026 2.876-2.738 2.876-1.745 0-2.887-1.12-2.887-2.876 0-1.755 1.142-2.876 2.887-2.876 1.637 0 2.617.962 2.724 2.646h-3.837c.071-.856.495-1.347 1.113-1.347.643 0 1.056.46 1.056 1.157v.415H24zm-6.64 1.347c0-.687-.432-1.157-1.056-1.157-.618 0-1.042.491-1.113 1.347h2.169v-.19zm-5.748 4.253l-2.073-3.692-2.074 3.692H5.06l3.284-5.327L5.3 5.76h2.405l1.91 3.493 1.91-3.493h2.406L10.65 11.09l3.284 5.148h-2.322zM0 12.01c0-3.32 2.378-5.99 5.8-5.99 3.42 0 5.8 2.67 5.8 5.99 0 3.32-2.38 5.99-5.8 5.99C2.378 18 0 15.33 0 12.01zm9.35 0c0-2.22-1.5-3.97-3.55-3.97S2.25 9.79 2.25 12.01s1.5 3.97 3.55 3.97 3.55-1.75 3.55-3.97z"/></svg>
-                                </div>
-                                <span>Express</span>
-                            </div>
-                            <div class="skill-card"><div class="skill-icon"><i class="fas fa-globe" style="color:#c8a96e"></i></div><span>REST API</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="fas fa-shield-halved" style="color:#D63AFF"></i></div><span>JWT Auth</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="fas fa-plug" style="color:#c8a96e"></i></div><span>Socket.IO</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="fas fa-sitemap" style="color:#c8a96e"></i></div><span>MVC</span></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-group">
-                        <div class="skill-group-label"><i class="fas fa-database"></i> Databases</div>
-                        <div class="skills-icon-grid">
-                            <div class="skill-card"><div class="skill-icon"><i class="devicon-mongodb-plain" style="color:#47A248"></i></div><span>MongoDB</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="devicon-mysql-plain" style="color:#4479A1"></i></div><span>MySQL</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="devicon-postgresql-plain" style="color:#336791"></i></div><span>PostgreSQL</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="fas fa-vector-square" style="color:#c8a96e"></i></div><span>pgvector</span></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-group">
-                        <div class="skill-group-label"><i class="fas fa-tools"></i> Tools &amp; Deploy</div>
-                        <div class="skills-icon-grid">
-                            <div class="skill-card"><div class="skill-icon"><i class="fab fa-git-alt" style="color:#f05032"></i></div><span>Git</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="fab fa-github" style="color: var(--text-primary);"></i></div><span>GitHub</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="devicon-docker-plain" style="color:#2496ed"></i></div><span>Docker</span></div>
-                            <div class="skill-card"><div class="skill-icon"><i class="fab fa-aws" style="color:#ff9900"></i></div><span>AWS</span></div>
-                            <div class="skill-card"><div class="skill-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: var(--text-primary);"><path d="M24 22.525H0l12-21.05 12 21.05z"/></svg></div><span>Vercel</span></div>
-                            <a href="https://leetcode.com/u/abdulrazzaq27/" target="_blank" rel="noopener noreferrer" class="skill-card skill-card-link" title="LeetCode Profile">
-                                <div class="skill-icon">
-                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFA116"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 4.818 3.535 5.922 5.922 0 0 0 3.327-.552 6.002 6.002 0 0 0 2.215-2.029l3.528-4.498a1.385 1.385 0 0 0-.25-1.947 1.385 1.385 0 0 0-1.947.25l-3.528 4.498a3.226 3.226 0 0 1-1.19 1.09 3.184 3.184 0 0 1-1.789.297 3.2 3.2 0 0 1-2.59-1.904 3.16 3.16 0 0 1-.188-.547 2.978 2.978 0 0 1-.033-1.27 2.87 2.87 0 0 1 .65-1.132l3.854-4.126 4.444-4.825a1.385 1.385 0 0 0-.961-2.338zm3.016 9.421a1.385 1.385 0 0 0-1.385 1.385v5.54a1.385 1.385 0 1 0 2.77 0v-5.54a1.385 1.385 0 0 0-1.385-1.385z"/></svg>
-                                </div>
-                                <span>LeetCode</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="skill-group">
-                        <div class="skill-group-label"><i class="fas fa-robot"></i> AI &amp; Integrations</div>
-                        <div class="skill-pills">
-                            <span class="skill-pill"><i class="fas fa-brain"></i> OCR.Space</span>
-                            <span class="skill-pill"><i class="fab fa-telegram"></i> Telegram Bot API</span>
-                            <span class="skill-pill"><i class="fas fa-chart-line"></i> scikit-learn</span>
-                            <span class="skill-pill"><i class="fas fa-magnifying-glass"></i> RAG / pgvector</span>
-                            <span class="skill-pill"><i class="fab fa-whatsapp"></i> WhatsApp API</span>
-                            <span class="skill-pill"><i class="devicon-postman-plain" style="color:#FF6C37"></i> Postman</span>
-                            <a href="https://leetcode.com/u/abdulrazzaq27/" target="_blank" rel="noopener noreferrer" class="skill-pill"><i class="fas fa-code" style="color:#FFA116;"></i> LeetCode &nearr;</a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- PROJECTS -->
-        <section id="projects" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-tag">Featured Work</div>
-                    <h2 class="section-title">Projects built for <span class="gradient-text">the real world</span></h2>
-                </div>
-                <div class="projects-grid projects-grid-3">
-
-                    <!-- Project 1: SPARK -->
-                    <div class="project-card featured-card glass-panel">
-                        <div class="project-card-inner">
-                            <div class="project-header">
-                                <div class="project-meta">
-                                    <span class="project-tag featured-tag">&#11088; Featured</span>
-                                    <span class="project-tag">AI / Full-Stack</span>
-                                </div>
-                                <div class="project-links-row">
-                                    <a href="https://github.com/abdulrazzaq27" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub Repository"><i class="fab fa-github"></i></a>
-                                    <a href="#" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Live Demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
-                                </div>
-                            </div>
-                            <h3 class="project-title">SPARK AI Finance Tracker</h3>
-                            <p class="project-desc">Startup-focused expense management platform that replaces spreadsheet workflows with an automated pipeline using Telegram &amp; WhatsApp webhooks and RAG-powered natural language queries.</p>
-                            <ul class="project-bullets">
-                                <li>Built Telegram &amp; WhatsApp bot webhooks for document/receipt ingestion with AI-assisted extraction and SHA-256 deduplication</li>
-                                <li>Implemented semantic search with pgvector (384-dim embeddings) and a RAG planner for natural language financial queries</li>
-                                <li>Developed founder-facing dashboards with burn rate tracking, runway projections, and budget threshold spike detection</li>
-                                <li>Multi-container Docker architecture deployed to AWS Elastic Beanstalk with CI/CD via GitHub Actions</li>
-                            </ul>
-                            <div class="tech-stack">
-                                <span class="tech-badge">React</span><span class="tech-badge">Node.js</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Docker</span><span class="tech-badge">AWS</span><span class="tech-badge">pgvector</span><span class="tech-badge">RAG</span><span class="tech-badge">CI/CD</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 2: Restaurant Management -->
-                    <div class="project-card glass-panel">
-                        <div class="project-card-inner">
-                            <div class="project-header">
-                                <div class="project-meta">
-                                    <span class="project-tag">Real-Time</span>
-                                    <span class="project-tag">Full-Stack</span>
-                                </div>
-                                <div class="project-links-row">
-                                    <a href="https://github.com/abdulrazzaq27/restaurant-management-system" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub Repository"><i class="fab fa-github"></i></a>
-                                    <a href="#" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Live Demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
-                                </div>
-                            </div>
-                            <h3 class="project-title">Restaurant Management System</h3>
-                            <p class="project-desc">Full-stack platform handling 50+ daily orders with real-time Socket.IO updates across kitchen, waiter, and admin roles. Reduced order processing time by 40%.</p>
-                            <ul class="project-bullets">
-                                <li>JWT-based auth &amp; role-based access control (RBAC) for 5 distinct operational roles (admin, manager, waiter, kitchen, cashier)</li>
-                                <li>Event-driven Socket.IO communication for real-time kitchen order dispatch and instant status synchronization</li>
-                                <li>Built 15+ RESTful APIs with MVC architecture, input validation, and middleware chaining achieving ~95% uptime</li>
-                                <li>Analytics dashboard tracking 50K+ monthly revenue using Chart.js with a fully responsive layout</li>
-                            </ul>
-                            <div class="tech-stack">
-                                <span class="tech-badge">MERN</span><span class="tech-badge">Socket.IO</span><span class="tech-badge">JWT</span><span class="tech-badge">Chart.js</span><span class="tech-badge">MVC</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Project 3: Gym Management -->
-                    <div class="project-card glass-panel">
-                        <div class="project-card-inner">
-                            <div class="project-header">
-                                <div class="project-meta">
-                                    <span class="project-tag">Management</span>
-                                    <span class="project-tag">Full-Stack</span>
-                                </div>
-                                <div class="project-links-row">
-                                    <a href="https://github.com/abdulrazzaq27/gym" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub Repository"><i class="fab fa-github"></i></a>
-                                    <a href="https://gym-gamma-dusky.vercel.app/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="Live Demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
-                                </div>
-                            </div>
-                            <h3 class="project-title">Gym Management System</h3>
-                            <p class="project-desc">Automated member management, payments tracking, and admin analytics. Structured a modular codebase reducing future feature development time by 30%+.</p>
-                            <ul class="project-bullets">
-                                <li>Role-based admin &amp; staff access with secure JWT authentication and protected API endpoints</li>
-                                <li>Real-time membership renewal tracking, subscription payment logs, and automated member lifecycle management</li>
-                                <li>Comprehensive admin dashboard visualizing active members, revenue trends, and operational metrics</li>
-                                <li>Production deployment configured on Vercel with clean MVC structure and optimized database queries</li>
-                            </ul>
-                            <div class="tech-stack">
-                                <span class="tech-badge">MERN</span><span class="tech-badge">JWT</span><span class="tech-badge">REST API</span><span class="tech-badge">Vercel</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- EDUCATION -->
-        <section id="education" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <div class="section-tag">Education</div>
-                    <h2 class="section-title">Academic <span class="gradient-text">Background</span></h2>
-                </div>
-                <div class="education-timeline">
-
-                    <div class="edu-item glass-panel">
-                        <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
-                        <div class="edu-body">
-                            <div class="edu-period">2023 - 2027</div>
-                            <h3 class="edu-degree">B.E. Computer Science</h3>
-                            <p class="edu-school">Muffakham Jah College of Engineering &amp; Technology</p>
-                            <div class="edu-score"><i class="fas fa-star"></i> CGPA: 8.1</div>
-                        </div>
-                    </div>
-
-                    <div class="edu-item glass-panel">
-                        <div class="edu-icon"><i class="fas fa-school"></i></div>
-                        <div class="edu-body">
-                            <div class="edu-period">2021 - 2023</div>
-                            <h3 class="edu-degree">Intermediate (MPC)</h3>
-                            <p class="edu-school">MS Junior College</p>
-                            <div class="edu-score"><i class="fas fa-star"></i> 90%</div>
-                        </div>
-                    </div>
-
-                    <div class="edu-item glass-panel">
-                        <div class="edu-icon"><i class="fas fa-book-open"></i></div>
-                        <div class="edu-body">
-                            <div class="edu-period">2011 - 2021</div>
-                            <h3 class="edu-degree">Secondary School</h3>
-                            <p class="edu-school">Vikas High School</p>
-                            <div class="edu-score"><i class="fas fa-star"></i> GPA: 10.0</div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section id="contact" class="section">
-            <div class="container">
-                <div class="contact-wrap glass-panel">
-                    <div class="contact-left">
-                        <div class="section-tag">Let's Connect</div>
-                        <h2 class="section-title" style="margin-bottom:1rem;">Let's build something <span class="gradient-text">remarkable together.</span></h2>
-                        <p class="contact-intro">I help startups and businesses build reliable web applications, dashboards, and admin systems. If you're looking for a developer who takes ownership and delivers production-ready solutions, let's talk.</p>
-                        <div class="contact-capabilities">
-                            <div class="capability-item"><i class="fas fa-check-circle"></i> Admin dashboards &amp; internal tools</div>
-                            <div class="capability-item"><i class="fas fa-check-circle"></i> Business automation &amp; bot integrations</div>
-                            <div class="capability-item"><i class="fas fa-check-circle"></i> Secure REST APIs &amp; backend architecture</div>
-                            <div class="capability-item"><i class="fas fa-check-circle"></i> AI-powered pipelines &amp; data systems</div>
-                        </div>
-                    </div>
-                    <div class="contact-right">
-                        <a href="mailto:arrazzaq7860@gmail.com" class="contact-card">
-                            <div class="contact-card-icon" style="background:rgba(200,169,110,0.15)"><i class="fas fa-envelope" style="color:#c8a96e"></i></div>
-                            <div><div class="contact-card-label">Email</div><div class="contact-card-value">arrazzaq7860@gmail.com</div></div>
-                            <i class="fas fa-arrow-right contact-card-arrow"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/abdulrazzaq27" target="_blank" rel="noopener noreferrer" class="contact-card">
-                            <div class="contact-card-icon" style="background:rgba(0,119,181,0.15)"><i class="fab fa-linkedin-in" style="color:#0077b5"></i></div>
-                            <div><div class="contact-card-label">LinkedIn</div><div class="contact-card-value">linkedin.com/in/abdulrazzaq27</div></div>
-                            <i class="fas fa-arrow-right contact-card-arrow"></i>
-                        </a>
-                        <a href="https://github.com/abdulrazzaq27" target="_blank" rel="noopener noreferrer" class="contact-card">
-                            <div class="contact-card-icon" style="background:rgba(128,128,128,0.12)"><i class="fab fa-github" style="color: var(--text-primary);"></i></div>
-                            <div><div class="contact-card-label">GitHub</div><div class="contact-card-value">github.com/abdulrazzaq27</div></div>
-                            <i class="fas fa-arrow-right contact-card-arrow"></i>
-                        </a>
-                        <!-- <a href="tel:+918328307368" class="contact-card">
-                            <div class="contact-card-icon" style="background:rgba(200,169,110,0.15)"><i class="fas fa-phone" style="color:#c8a96e"></i></div>
-                            <div><div class="contact-card-label">Phone</div><div class="contact-card-value">+91 83283 07368</div></div>
-                            <i class="fas fa-arrow-right contact-card-arrow"></i>
-                        </a> -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
-        <div class="container">
-            <div class="footer-inner">
-                <span class="footer-logo">Abdul<span>Razzaq</span></span>
-                <p class="footer-copy">&copy; 2025 Abdul Razzaq. All rights reserved.</p>
-                <div class="footer-socials">
-                    <a href="https://github.com/abdulrazzaq27" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/abdulrazzaq27" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://leetcode.com/u/abdulrazzaq27/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode" title="LeetCode Profile">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 4.818 3.535 5.922 5.922 0 0 0 3.327-.552 6.002 6.002 0 0 0 2.215-2.029l3.528-4.498a1.385 1.385 0 0 0-.25-1.947 1.385 1.385 0 0 0-1.947.25l-3.528 4.498a3.226 3.226 0 0 1-1.19 1.09 3.184 3.184 0 0 1-1.789.297 3.2 3.2 0 0 1-2.59-1.904 3.16 3.16 0 0 1-.188-.547 2.978 2.978 0 0 1-.033-1.27 2.87 2.87 0 0 1 .65-1.132l3.854-4.126 4.444-4.825a1.385 1.385 0 0 0-.961-2.338zm3.016 9.421a1.385 1.385 0 0 0-1.385 1.385v5.54a1.385 1.385 0 1 0 2.77 0v-5.54a1.385 1.385 0 0 0-1.385-1.385z"/></svg>
-                    </a>
-                    <a href="mailto:arrazzaq7860@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+<section class="wrap block split" id="contact">
+  <h2>Get in touch</h2>
+  <div>
+    <p>I’m open to software engineering roles and freelance projects.</p>
+    <a class="email" href="mailto:{{ site.email }}">{{ site.email }} {% include icon.html name="out" %}</a>
+    <div class="links">{% include resume.html %}<div class="social">{% include links.html %}</div></div>
+  </div>
+</section>

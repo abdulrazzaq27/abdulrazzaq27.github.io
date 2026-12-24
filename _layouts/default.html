@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign title = page.title %}
+  {% if page.collection == 'projects' %}
+    {% assign title = page.title | append: ' – ' | append: page.category | append: ' | ' | append: site.name %}
+  {% endif %}
+  <title>{{ title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  {% if page.noindex %}
+  <meta name="robots" content="noindex">
+  {% else %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% include seo.html %}
+  {% endif %}
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('ar-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/print.css" media="print">
+  <script defer src="/script.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/#home" aria-label="{{ site.name }} home"><img width="48" height="32" src="/assets/mark.svg" alt=""></a>
+      <button class="menu" hidden aria-expanded="false" aria-controls="nav" aria-label="Menu">{% include icon.html name="menu" %}</button>
+      <nav id="nav" aria-label="Main">
+        {% assign sections = 'Home,Projects,Experience,Skills,About' | split: ',' %}
+        {% for section in sections %}
+        <a href="/#{{ section | downcase }}"{% if section == 'Projects' and page.collection == 'projects' %} aria-current="location"{% endif %}>{{ section }}</a>
+        {% endfor %}
+      </nav>
+      <div class="actions">
+        <button class="theme" hidden aria-label="Dark mode" aria-pressed="false">{% include icon.html name="moon" %}{% include icon.html name="sun" %}</button>
+        <a class="button contact" href="/#contact">Get in touch {% include icon.html name="out" %}</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">{{ content }}</main>
+  <footer class="wrap">
+    <small>© {{ site.time | date: '%Y' }} {{ site.name }}</small>
+    <a href="#top">Back to top {% include icon.html name="up" %}</a>
+  </footer>
+</body>
+</html>

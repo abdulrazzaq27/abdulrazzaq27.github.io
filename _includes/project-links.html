@@ -1,0 +1,6 @@
+{% if include.item.demo %}
+<a href="{{ include.item.demo }}" aria-label="{{ include.item.title }} {{ include.item.demo_label | default: 'live demo' }}">{{ include.item.demo_label | default: 'Live demo' }} {% include icon.html name="out" %}</a>
+{% endif %}
+{% if include.item.repo %}
+<a href="{{ site.github_profile }}/{{ include.item.repo }}" aria-label="{{ include.item.title }} source code">Source {% include icon.html name="github" %}</a>
+{% endif %}

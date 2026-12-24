@@ -1,0 +1,23 @@
+url: https://abdulrazzaq27.github.io
+name: Abdul Razzaq
+role: Full-Stack Software Engineer
+location: Hyderabad, India
+email: arrazzaq7860@gmail.com
+github_profile: https://github.com/abdulrazzaq27
+linkedin: https://www.linkedin.com/in/abdulrazzaq27/
+resume:
+google_site_verification:
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, Abdul.png]
+
+kramdown:
+  input: Kramdown
