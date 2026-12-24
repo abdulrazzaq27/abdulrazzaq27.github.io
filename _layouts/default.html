@@ -15,39 +15,28 @@
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   {% include seo.html %}
   {% endif %}
-  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/geist.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <script>
     try {
-      if (localStorage.getItem('ar-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('orbit-theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
-  <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/print.css" media="print">
-  <script defer src="/script.js"></script>
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/orbit.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/print.css' | relative_url }}" media="print">
+  <script defer src="{{ '/script.js' | relative_url }}"></script>
 </head>
-<body id="top">
+<body id="home">
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="/#home" aria-label="{{ site.name }} home"><img width="48" height="32" src="/assets/mark.svg" alt=""></a>
-      <button class="menu" hidden aria-expanded="false" aria-controls="nav" aria-label="Menu">{% include icon.html name="menu" %}</button>
-      <nav id="nav" aria-label="Main">
-        {% assign sections = 'Home,Projects,Experience,Skills,About' | split: ',' %}
-        {% for section in sections %}
-        <a href="/#{{ section | downcase }}"{% if section == 'Projects' and page.collection == 'projects' %} aria-current="location"{% endif %}>{{ section }}</a>
-        {% endfor %}
-      </nav>
-      <div class="actions">
-        <button class="theme" hidden aria-label="Dark mode" aria-pressed="false">{% include icon.html name="moon" %}{% include icon.html name="sun" %}</button>
-        <a class="button contact" href="/#contact">Get in touch {% include icon.html name="out" %}</a>
-      </div>
-    </div>
-  </header>
-  <main id="main" tabindex="-1">{{ content }}</main>
+  {% include header.html %}
+  <main id="main" tabindex="-1">
+    {{ content }}
+  </main>
+  {% if page.url != '/' %}
   <footer class="wrap">
-    <small>© {{ site.time | date: '%Y' }} {{ site.name }}</small>
-    <a href="#top">Back to top {% include icon.html name="up" %}</a>
+    <a href="{{ '/' | relative_url }}">Portfolio home {% include icon.html name="out" %}</a>
   </footer>
+  {% endif %}
 </body>
 </html>

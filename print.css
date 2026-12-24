@@ -1,35 +1,32 @@
-/* Compact version of the public homepage for the browser's Save as PDF action. */
-@page { margin: 15mm; }
-:root, :root[data-theme="dark"] {
-  color-scheme: light;
-  --page: white;
-  --ink: #101623;
-  --text: #30394b;
-  --line: #d9deeb;
-  --blue: #1746bf;
+@page {
+  margin: 15mm;
 }
-body { font-size: 9.5pt; line-height: 1.32; }
-header, footer, .skip, aside, .links, .hero .lead, .portrait, .section-head a, #contact,
-#about, .feature img, .feature p, .feature .note, .project-links, #experience a, svg { display: none !important; }
-.wrap { width: 100%; }
-.hero { display: flex; padding: 0; }
-.meta { font-size: 10pt; margin: 0 0 4pt; }
-.availability::before { display: none; }
-.hero h1 { font-size: 28pt; margin: 0; }
-.role { font-size: 14pt; }
-.hero::after { content: attr(data-url); margin-left: auto; color: var(--blue); }
-.block, .projects, .projects article:nth-child(n) { display: block; padding: 0; border: 0; }
-.projects { margin-top: 0; }
-h2 { font-size: 14pt; color: var(--blue); margin: 11pt 0 5pt; padding-bottom: 3pt; border-bottom: 1px solid var(--line); }
-h3 { font-size: 11pt; letter-spacing: -.02em; }
-.feature, .docent .feature { display: block; min-height: 0; padding: 0; aspect-ratio: auto; background: none; }
-.projects article { margin-top: 7pt; break-inside: avoid; }
-.projects article > p, .split p, #education p, .split .subtitle { margin: 2pt 0; font-size: 9.5pt; }
-.stack, .note { font-size: 9pt; }
-dl > div { display: grid; grid-template-columns: 32% 1fr; padding: 1pt 0; border: 0; }
-#education .note { margin-top: 0; }
-.case .lead, .prose p { font-size: 11pt; }
-.case { padding: 0; }
-.case h1 { font-size: 28pt; }
-.case h2 { margin: 14pt 0 6pt; font-size: 14pt; }
-.case > a, .case figure { display: none; }
+body,
+[data-theme="light"] body {
+  --bg: white;
+  --ink: #101623;
+  --muted: #1f2b3a;
+  --accent: #1f2b3a;
+  --line: #c0c5ce;
+  color-scheme: light;
+}
+body > header,
+.orbits,
+.actions,
+.work .media,
+dialog,
+.skip {
+  display: none;
+}
+.hero .system {
+  min-height: auto;
+  display: block;
+}
+.hero,
+.wrap {
+  width: 100%;
+}
+.work article,
+.bio {
+  break-inside: avoid;
+}

@@ -5,7 +5,8 @@ location: Hyderabad, India
 email: arrazzaq7860@gmail.com
 github_profile: https://github.com/abdulrazzaq27
 linkedin: https://www.linkedin.com/in/abdulrazzaq27/
-resume:
+leetcode: https://leetcode.com/u/abdulrazzaq27/
+resume: /assets/Abdul_Razzaq_Resume.pdf
 google_site_verification:
 collections:
   projects:
@@ -17,7 +18,7 @@ defaults:
       type: projects
     values:
       layout: project
-exclude: [README.md, Gemfile, Gemfile.lock, vendor, Abdul.png]
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, Abdul.png, _review]
 
 kramdown:
   input: Kramdown
