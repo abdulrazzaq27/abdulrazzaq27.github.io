@@ -15,6 +15,7 @@
   </a>
   <nav aria-label="Main">
     <a href="{{ "/" | relative_url }}#projects">Projects</a>
+    <a href="{{ '/writing/' | relative_url }}"{% if page.url == '/writing/' %} aria-current="page"{% endif %}>Writing</a>
     <a href="{{ "/" | relative_url }}#experience">Experience</a>
     <a href="{{ "/" | relative_url }}#tech-stack">Tech stack</a>
     <a href="{{ "/" | relative_url }}#about">

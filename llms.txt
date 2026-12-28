@@ -26,3 +26,12 @@ Areas of work include {{ site.expertise | join: ', ' }}.
 - [{{ project.seo_title | default: project.title }} ({{ project.status }})]({{ project.url | absolute_url }})
 {% endunless -%}
 {% endfor -%}
+
+## Writing
+
+- [Writing archive]({{ '/writing/' | absolute_url }})
+{% for article in site.posts -%}
+{% unless article.noindex or article.published == false -%}
+- [{{ article.title }}]({{ article.url | absolute_url }})
+{% endunless -%}
+{% endfor -%}

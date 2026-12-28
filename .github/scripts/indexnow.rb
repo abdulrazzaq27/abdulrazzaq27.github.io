@@ -11,6 +11,10 @@ require "yaml"
 INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
 CHECKPOINT = "indexnow/production"
 PAGES_WORKFLOW = "dynamic/pages/pages-build-deployment"
+WRITING_SOURCE = "writing/index.html"
+
+# Jekyll uses UTC for dates without an explicit offset in this repository.
+ENV["TZ"] = "UTC"
 
 def git(*args)
   output, error, status = Open3.capture3("git", *args)
@@ -28,11 +32,11 @@ class SiteVersion
   HOME_FILES = %w[_data/skills.yml _includes/project-card.html _includes/project-dialog.html].freeze
   ADMIN_SETTINGS = %w[url google_site_verification indexnow_key].freeze
   HOME_SETTINGS = %w[email resume].freeze
-  Page = Struct.new(:source, :image)
+  Page = Struct.new(:source, :image, :links)
 
   attr_reader :origin, :settings, :pages
 
-  def initialize(revision)
+  def initialize(revision, published_at: Time.now)
     @revision = revision
     @settings = yaml(read("_config.yml"))
     site_url = URI.parse(settings.fetch("url"))
@@ -45,9 +49,45 @@ class SiteVersion
 
     sources = git("ls-tree", "-r", "--name-only", "-z", revision).split("\0")
     @pages = {}
+    @project_links = {}
     home = front_matter("index.html") if sources.include?("index.html")
     @pages["/"] = Page.new("index.html", home["image"]) if indexable?(home)
 
+    add_projects(sources)
+    article_entries = add_articles(sources, published_at)
+    writing = front_matter(WRITING_SOURCE) if sources.include?(WRITING_SOURCE)
+    if indexable?(writing)
+      add_page("/writing/", WRITING_SOURCE, writing["image"], article_entries)
+    end
+  end
+
+  def content_settings(path)
+    ignored = path == "/" ? ADMIN_SETTINGS : ADMIN_SETTINGS + HOME_SETTINGS
+    settings.reject { |name, _| ignored.include?(name) }
+  end
+
+  def content_files(path)
+    page = pages.fetch(path)
+    files = SHARED_FILES + [page.source, "assets/#{page.image || "preview.png"}"]
+    case page.source
+    when "index.html"
+      # The homepage renders every project as a card and as a case-study dialog.
+      project_files = pages.values.select { |entry| entry.source.start_with?("_projects/") }.flat_map do |project|
+        [project.source, ("assets/#{project.image}" if project.image)].compact
+      end
+      files + HOME_FILES + [PROJECT_LINKS] + project_files
+    when %r{\A_projects/}
+      files + ["_layouts/project.html", PROJECT_LINKS]
+    when %r{\A_posts/}
+      files + ["_layouts/article.html"]
+    else
+      files
+    end
+  end
+
+  private
+
+  def add_projects(sources)
     collection = settings.fetch("collections").fetch("projects")
     return unless collection["output"]
 
@@ -60,30 +100,46 @@ class SiteVersion
       path = permalink.gsub(/:(collection|name|path)\b/, {
         ":collection" => "projects", ":name" => File.basename(document_path), ":path" => document_path
       })
-      unless path.match?(%r{\A/(?!/)[^\s?#:]*\z}) && !pages.key?(path)
-        raise "Unsupported or duplicate project permalink #{path.inspect} in #{source}."
-      end
-      @pages[path] = Page.new(source, attributes["image"])
+      add_page(path, source, attributes["image"])
+      slug = attributes.fetch("slug", File.basename(document_path))
+      @project_links[slug] = [path, attributes["title"]]
     end
   end
 
-  def content_settings(path)
-    ignored = path == "/" ? ADMIN_SETTINGS : ADMIN_SETTINGS + HOME_SETTINGS
-    settings.reject { |name, _| ignored.include?(name) }
-  end
+  def add_articles(sources, published_at)
+    entries = {}
+    collection = settings.dig("collections", "posts")
+    return entries unless collection && collection["output"]
 
-  def content_files(path)
-    page = pages.fetch(path)
-    files = SHARED_FILES + [PROJECT_LINKS, page.source, "assets/#{page.image || "preview.png"}"]
-    return files + ["_layouts/project.html"] unless path == "/"
+    sources.each do |source|
+      filename = source.match(%r{\A_posts/(?:[^/]+/)*(\d{4}-\d{2}-\d{2})-([^/]+)\.(?:md|markdown|mkdown|mkdn|mkd|html)\z})
+      next unless filename
 
-    # The homepage renders every project as a card and as a case-study dialog.
-    files + HOME_FILES + pages.values.flat_map do |project|
-      [project.source, ("assets/#{project.image}" if project.image)].compact
+      attributes = front_matter(source)
+      next unless indexable?(attributes)
+
+      date = Time.parse(attributes.fetch("date", filename[1]).to_s)
+      next if date > published_at
+
+      slug = attributes.fetch("slug", filename[2]).downcase
+      slug = slug.gsub(/[^\p{L}\p{M}\p{N}]+/, "-").gsub(/\A-+|-+\z/, "")
+      permalink = attributes.fetch("permalink", collection.fetch("permalink"))
+      path = URI::DEFAULT_PARSER.escape(permalink.sub(":slug", slug))
+      related = Array(attributes["related_projects"]).filter_map { |project| @project_links[project] }
+      add_page(path, source, attributes["image"], related)
+      summary = attributes["description"]
+      summary = attributes["seo_description"] if summary.to_s.empty?
+      entries[path] = [attributes["title"], date.iso8601, summary]
     end
+    entries
   end
 
-  private
+  def add_page(path, source, image, links = nil)
+    unless path.match?(%r{\A/(?!/)[^\s?#:]*\z}) && !pages.key?(path)
+      raise "Unsupported or duplicate permalink #{path.inspect} in #{source}."
+    end
+    @pages[path] = Page.new(source, image, links)
+  end
 
   def read(path)
     git("show", "#{@revision}:#{path}")
@@ -211,24 +267,28 @@ end
 
 def notify
   deployments = github("/actions/runs?branch=main&status=success&per_page=100").fetch("workflow_runs")
-  shas = deployments.select { |run| run["path"] == PAGES_WORKFLOW }.map { |run| run.fetch("head_sha") }.uniq
-  current_sha = shas.first
-  raise "No successful production Pages deployment was found on main." unless current_sha
+  runs = deployments.select { |run| run["path"] == PAGES_WORKFLOW }.uniq { |run| run.fetch("head_sha") }
+  current_run = runs.first
+  raise "No successful production Pages deployment was found on main." unless current_run
 
-  last_processed = shas.find { |sha| checkpoint?(sha) }
-  if last_processed == current_sha
+  current_sha = current_run.fetch("head_sha")
+  last_processed = runs.find { |run| checkpoint?(run.fetch("head_sha")) }
+  if last_processed == current_run
     puts "This production deployment has already been processed."
     return
   end
 
-  current = SiteVersion.new(current_sha)
+  current = SiteVersion.new(current_sha, published_at: Time.iso8601(current_run.fetch("run_started_at")))
   key = current.settings["indexnow_key"]
   unless key.is_a?(String) && key.match?(/\A[A-Za-z0-9-]{8,128}\z/)
     raise "The latest successful deployment does not have a valid IndexNow key in _config.yml."
   end
 
-  previous_sha = last_processed || shas[1]
-  previous = SiteVersion.new(previous_sha) if previous_sha
+  previous_run = last_processed || runs[1]
+  if previous_run
+    previous_sha = previous_run.fetch("head_sha")
+    previous = SiteVersion.new(previous_sha, published_at: Time.iso8601(previous_run.fetch("run_started_at")))
+  end
   if previous_sha && !last_processed
     checkpoint(previous_sha, "Baseline from the previous successful Pages deployment.")
   end

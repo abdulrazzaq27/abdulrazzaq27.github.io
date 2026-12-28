@@ -1,0 +1,133 @@
+.writing-index .lead,
+.writing-list,
+.writing-article :is(h1, .writing-cover),
+.writing-related {
+  max-width: 70ch;
+}
+.writing-list,
+.writing-tags,
+.writing-related ul {
+  list-style: none;
+  padding: 0;
+}
+.writing-list,
+.writing-empty {
+  margin-block: 2rem 0;
+}
+.writing-list > li {
+  border-top: 1px solid var(--line);
+  padding-block: 1.5rem;
+}
+.writing-list h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.35rem);
+  overflow-wrap: anywhere;
+}
+.writing-list h2 a {
+  display: inline;
+  font: inherit;
+}
+.writing-list h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.13em;
+}
+.writing-list p + p {
+  margin-top: 0.6rem;
+}
+.writing-meta,
+.writing-empty {
+  color: var(--muted);
+}
+.writing-meta {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+.writing-meta a,
+.writing-article .prose a {
+  display: inline;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.writing-article {
+  --code-muted: #aab5c6;
+  --code-keyword: #d0baff;
+  --code-string: #a6d7bb;
+  --code-value: #f2c080;
+  --code-name: #b7d7ff;
+  overflow-wrap: anywhere;
+}
+[data-theme="light"] .writing-article {
+  --code-muted: #46566a;
+  --code-keyword: #6432a1;
+  --code-string: #135b3d;
+  --code-value: #8b400c;
+  --code-name: #174a85;
+}
+.writing-article h1 {
+  font-size: clamp(2.15rem, 6vw, 4.5rem);
+  margin-top: 0.75rem;
+}
+.writing-tags,
+.writing-related ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.85rem;
+}
+.writing-tags li {
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  color: var(--muted);
+  font-size: 0.82rem;
+  padding: 0.15rem 0.65rem;
+}
+.writing-article .prose h3 {
+  margin-top: 1.5rem;
+}
+.writing-article .prose blockquote {
+  border-inline-start: 2px solid var(--line);
+  margin-inline: 0;
+  padding-inline-start: 1rem;
+}
+.writing-article .prose code {
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 0.08em 0.25em;
+  font: 0.9em/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.writing-article .prose pre {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  padding: 1rem;
+  tab-size: 2;
+}
+.writing-article .prose pre code {
+  background: none;
+  padding: 0;
+}
+.writing-article .highlight :is(.c, .c1, .ch, .cm, .cp, .cpf, .cs) {
+  color: var(--code-muted);
+}
+.writing-article .highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) {
+  color: var(--code-keyword);
+}
+.writing-article .highlight :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx) {
+  color: var(--code-string);
+}
+.writing-article .highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il) {
+  color: var(--code-value);
+}
+.writing-article .highlight :is(.na, .nb, .nc, .nd, .nf, .nl, .nn, .nt) {
+  color: var(--code-name);
+}
+.writing-related {
+  border-top: 1px solid var(--line);
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+}
+.writing-related svg {
+  width: 1.07em;
+  height: 1.07em;
+}

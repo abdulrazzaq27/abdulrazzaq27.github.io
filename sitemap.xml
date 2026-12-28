@@ -6,4 +6,13 @@
   {% for project in site.projects %}
   <url><loc>{{ project.url | absolute_url }}</loc></url>
   {% endfor %}
+  <url><loc>{{ '/writing/' | absolute_url }}</loc></url>
+  {% for article in site.posts %}
+  {% unless article.noindex or article.published == false %}
+  <url>
+    <loc>{{ article.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ article.last_modified_at | default: article.date | date_to_xmlschema }}</lastmod>
+  </url>
+  {% endunless %}
+  {% endfor %}
 </urlset>
