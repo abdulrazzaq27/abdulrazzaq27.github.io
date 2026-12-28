@@ -1,5 +1,5 @@
-{% if site.google_site_verification %}
-<meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">
+{% if page.url == '/' and site.google_site_verification %}
+<meta name="google-site-verification" content="{{ site.google_site_verification | escape }}" />
 {% endif %}
 {% if page.image %}
   {% assign image_url = page.image | prepend: '/assets/' | absolute_url %}
