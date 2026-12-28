@@ -8,8 +8,12 @@
   {% if page.url == '/' %}
     {% assign title = site.name | append: ' | ' | append: site.role %}
     {% assign description = site.description %}
-  {% elsif page.collection == 'projects' %}
+  {% elsif page.collection == 'projects' or page.collection == 'posts' or page.url == '/writing/' %}
     {% assign title = page.seo_title | default: page.title | append: ' | ' | append: site.name %}
+  {% endif %}
+  {% if page.collection == 'posts' %}
+    {% assign excerpt_description = page.excerpt | strip_html | normalize_whitespace | truncate: 160 %}
+    {% assign description = description | default: excerpt_description %}
   {% endif %}
   <title>{{ title | escape }}</title>
   {% if description %}
@@ -22,6 +26,9 @@
   <link rel="canonical" href="{{ canonical_url | escape }}">
   {% include seo.html %}
   {% endif %}
+  {% if page.url == '/writing/' or page.collection == 'posts' %}
+  <link rel="alternate" type="application/rss+xml" title="Writing by {{ site.name | escape }}" href="{{ '/feed.xml' | absolute_url }}">
+  {% endif %}
   <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preload" href="{{ '/assets/geist.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <script>
@@ -31,6 +38,9 @@
   </script>
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/orbit.css' | relative_url }}">
+  {% if page.url == '/writing/' or page.collection == 'posts' %}
+  <link rel="stylesheet" href="{{ '/writing.css' | relative_url }}">
+  {% endif %}
   <link rel="stylesheet" href="{{ '/print.css' | relative_url }}" media="print">
   <script defer src="{{ '/script.js' | relative_url }}"></script>
 </head>

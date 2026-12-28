@@ -1,0 +1,43 @@
+---
+layout: default
+---
+<article class="wrap case writing-article">
+  <a href="{{ '/writing/' | relative_url }}">{% include icon.html name="back" %} All writing</a>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="writing-meta">
+    <a href="{{ '/' | relative_url }}">{{ site.name | escape }}</a>
+    <span aria-hidden="true">·</span>
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+    {% if page.last_modified_at %}
+    <span aria-hidden="true">·</span>
+    Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%B %-d, %Y' }}</time>
+    {% endif %}
+  </p>
+  {% if page.tags.size > 0 %}
+  <ul class="writing-tags" aria-label="Tags" role="list">
+    {% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if page.image %}
+  <figure class="writing-cover">
+    <img src="{{ page.image | prepend: '/assets/' | relative_url }}" alt="{{ page.alt | escape }}"{% if page.width and page.height %} width="{{ page.width }}" height="{{ page.height }}"{% endif %}>
+  </figure>
+  {% endif %}
+  <div class="prose">{{ content }}</div>
+
+  {% capture related_links %}
+    {% for slug in page.related_projects %}
+      {% assign project = site.projects | where: 'slug', slug | first %}
+      {% if project and project.noindex != true %}
+      <li><a href="{{ project.url | relative_url }}">{{ project.title | escape }} {% include icon.html name="out" %}</a></li>
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign related_links = related_links | strip %}
+  {% unless related_links == empty %}
+  <section class="writing-related" aria-labelledby="related-projects">
+    <h2 id="related-projects">Related projects</h2>
+    <ul role="list">{{ related_links }}</ul>
+  </section>
+  {% endunless %}
+</article>

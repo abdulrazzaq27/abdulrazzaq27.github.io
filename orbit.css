@@ -285,6 +285,7 @@ header {
 }
 @media (max-width: 760px) {
   header nav {
+    flex-wrap: wrap;
     gap: 0.45rem;
   }
   header nav a {

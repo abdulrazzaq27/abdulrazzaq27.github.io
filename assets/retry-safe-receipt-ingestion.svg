@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="866" viewBox="0 0 420 866" role="img" aria-labelledby="diagram-title diagram-description">
+  <title id="diagram-title">SPARK receipt ingestion and duplicate detection</title>
+  <desc id="diagram-description">Receipts can arrive through Telegram, WhatsApp or the signed REST API. Messaging uses event identifiers and durable jobs with transactional checkpoints. The exact-file check looks up a SHA-256 digest within the organization. If a match exists, the service can reuse the original identifiers. Otherwise it archives the file in Google Drive and persists the financial record and document in PostgreSQL, which enforces uniqueness on organization and digest. A losing concurrent insert rolls back, triggers a best-effort Drive cleanup and returns HTTP 409 through the signed API. A separate transaction heuristic flags possible duplicates for human review.</desc>
+  <style>
+    svg {
+      --panel: #f5f7fa;
+      --rule: #c0c5ce;
+      --line: #63758a;
+      --ink: #101623;
+      --muted: #35475d;
+      --accent: #245477;
+      font-family: system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --panel: #101623;
+        --rule: #43536a;
+        --line: #8596ae;
+        --ink: #f5f7fa;
+        --muted: #c0c5ce;
+        --accent: #a9cce9;
+      }
+    }
+    .panel { fill: var(--panel); stroke: var(--line); }
+    .review { stroke-dasharray: 5 4; }
+    .arrow { fill: none; stroke: var(--line); stroke-width: 1.5; marker-end: url(#arrowhead); }
+    .rule { stroke: var(--rule); }
+    .heading { fill: var(--ink); font-size: 23px; font-weight: 650; }
+    .detail { fill: var(--muted); font-size: 17px; }
+    .label { fill: var(--accent); font-size: 16px; font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="var(--line)" />
+    </marker>
+  </defs>
+
+  <rect class="panel" x="16" y="16" width="388" height="120" rx="14" />
+  <text class="heading" x="34" y="49">Receipt arrives</text>
+  <text class="detail" x="34" y="77">Telegram, WhatsApp or signed REST</text>
+  <text class="detail" x="34" y="102">Messaging uses event IDs</text>
+  <text class="detail" x="34" y="124">and durable background jobs.</text>
+  <path class="arrow" d="M210 136 V164" />
+
+  <rect class="panel" x="16" y="166" width="388" height="163" rx="14" />
+  <text class="heading" x="34" y="199">Exact-file check</text>
+  <text class="detail" x="34" y="227">Hash the received bytes with SHA-256.</text>
+  <text class="detail" x="34" y="251">Look up the digest within the organization.</text>
+  <path class="rule" d="M34 265 H386" />
+  <text class="label" x="34" y="290">Match</text>
+  <text class="detail" x="96" y="290">Reuse the original IDs.</text>
+  <text class="detail" x="96" y="313">No new ledger entry.</text>
+  <path class="arrow" d="M210 329 V377" />
+  <text class="label" x="225" y="359">No match</text>
+
+  <rect class="panel" x="16" y="379" width="388" height="153" rx="14" />
+  <text class="heading" x="34" y="412">Archive and persist</text>
+  <text class="detail" x="34" y="440">Archive the file in Google Drive.</text>
+  <text class="detail" x="34" y="466">Write the ledger entry and document</text>
+  <text class="detail" x="34" y="489">in one PostgreSQL transaction.</text>
+  <text class="label" x="34" y="516">Unique on organization and digest</text>
+  <path class="arrow" d="M210 532 V580" />
+  <text class="label" x="225" y="562">On uniqueness conflict</text>
+
+  <rect class="panel" x="16" y="582" width="388" height="125" rx="14" />
+  <text class="heading" x="34" y="615">Roll back and clean up</text>
+  <text class="detail" x="34" y="643">Roll back the losing transaction.</text>
+  <text class="detail" x="34" y="666">Attempt Drive cleanup.</text>
+  <text class="detail" x="34" y="690">The signed API returns HTTP 409.</text>
+
+  <rect class="panel review" x="16" y="736" width="388" height="114" rx="14" />
+  <text class="heading" x="34" y="769">Possible duplicates</text>
+  <text class="detail" x="34" y="797">Compare transaction details separately.</text>
+  <text class="detail" x="34" y="822">Flag candidates for human review.</text>
+</svg>

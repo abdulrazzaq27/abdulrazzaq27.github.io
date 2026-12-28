@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /feed.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    {% assign writing = site.pages | where: 'url', '/writing/' | first %}
+    <title>{{ writing.title | append: ' | ' | append: site.name | xml_escape }}</title>
+    <link>{{ '/writing/' | absolute_url | xml_escape }}</link>
+    <description>{{ writing.description | xml_escape }}</description>
+    <language>en</language>
+    <atom:link href="{{ page.url | absolute_url | xml_escape }}" rel="self" type="application/rss+xml" />
+    {% for article in site.posts %}
+    {% unless article.noindex or article.published == false %}
+    {% assign article_url = article.url | absolute_url | xml_escape %}
+    <item>
+      <title>{{ article.title | xml_escape }}</title>
+      <link>{{ article_url }}</link>
+      <guid isPermaLink="true">{{ article_url }}</guid>
+      <pubDate>{{ article.date | date_to_rfc822 }}</pubDate>
+      <description>{{ article.description | default: article.seo_description | default: article.excerpt | strip_html | normalize_whitespace | xml_escape }}</description>
+      {% for tag in article.tags %}<category>{{ tag | xml_escape }}</category>{% endfor %}
+    </item>
+    {% endunless %}
+    {% endfor %}
+  </channel>
+</rss>

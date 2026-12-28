@@ -26,17 +26,27 @@ x_profile: https://x.com/abdulrazzaq_27
 resume: /assets/Abdul_Razzaq_Resume.pdf
 google_site_verification: "B_4X8rcwdLe2M7kwjB0H9NqN0hJiXw5P6AeOik1xIfk"
 indexnow_key: "0d85b9ad6502456fa300d77d0242607e"
+timezone: UTC
 collections:
   projects:
     output: true
     permalink: /projects/:name/
+  posts:
+    output: true
+    permalink: /writing/:slug/
 defaults:
   - scope:
       path: ""
       type: projects
     values:
       layout: project
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: article
 exclude: [README.md, Gemfile, Gemfile.lock, vendor, Abdul.png, _review]
 
 kramdown:
   input: Kramdown
+  syntax_highlighter: rouge

@@ -1,0 +1,27 @@
+---
+layout: default
+title: Writing
+description: Original technical articles by Abdul Razzaq on full-stack engineering, backend systems and applied AI.
+permalink: /writing/
+---
+<div class="wrap case writing-index">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="lead">{{ page.description | escape }}</p>
+  <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+
+  {% assign articles = site.posts | where_exp: 'post', 'post.noindex != true' | where_exp: 'post', 'post.published != false' %}
+  {% if articles.size > 0 %}
+  <ul class="writing-list" role="list">
+    {% for article in articles %}
+    <li>
+      <h2><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
+      <p class="writing-meta"><time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: '%B %-d, %Y' }}</time></p>
+      {% assign summary = article.description | default: article.seo_description %}
+      {% if summary %}<p>{{ summary | escape }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="writing-empty">No articles published yet.</p>
+  {% endif %}
+</div>
