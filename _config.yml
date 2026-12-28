@@ -1,11 +1,28 @@
 url: https://abdulrazzaq27.github.io
 name: Abdul Razzaq
-role: Full-Stack Software Engineer
-location: Hyderabad, India
+handle: abdulrazzaq27
+role: Full-Stack Software Engineer & Applied AI Developer
+description: Abdul Razzaq is a full-stack software engineer and applied AI developer in Hyderabad, India, working on conversational voice AI and receipt automation.
+location:
+  city: Hyderabad
+  country: India
+education:
+  degree: B.E. in Computer Science and Engineering
+  college: Muffakham Jah College of Engineering and Technology
+  abbreviation: MJCET
+  university: Osmania University
+  expected_graduation: June 2027
+expertise:
+  - Full-stack web development
+  - REST API development
+  - Conversational voice AI
+  - Optical character recognition (OCR)
+  - Retrieval-augmented generation (RAG)
 email: arrazzaq7860@gmail.com
 github_profile: https://github.com/abdulrazzaq27
 linkedin: https://www.linkedin.com/in/abdulrazzaq27/
 leetcode: https://leetcode.com/u/abdulrazzaq27/
+x_profile: https://x.com/abdulrazzaq_27
 resume: /assets/Abdul_Razzaq_Resume.pdf
 google_site_verification:
 collections:

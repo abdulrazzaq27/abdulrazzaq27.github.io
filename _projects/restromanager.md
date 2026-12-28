@@ -1,12 +1,19 @@
 ---
 title: RestroManager
+seo_title: RestroManager – Real-Time Restaurant Order Management
+seo_description: Abdul Razzaq contributed React staff views, Express APIs and Socket.IO order updates to RestroManager, a live restaurant ordering system.
 order: 3
 category: Restaurant operations
 status: Live
-description: I built a shared ordering system so waiters, kitchen staff and cashiers can follow the same order from the table to the bill.
+description: I contributed to a shared ordering system that helps waiters, kitchen staff and cashiers follow an order from the table to the bill.
+intro: RestroManager gives waiters, kitchen staff and cashiers a shared view of restaurant orders. On this team project, I built role-specific React views, connected them to a shared order model in MongoDB and worked on Express routes and Socket.IO updates.
 stack: React · Express · MongoDB · Socket.IO
-repo: restaurant-management-system
-demo: https://resto-sigma-nine.vercel.app/auth/login
+software_type: WebApplication
+software_credit: contributor
+repo_url: https://github.com/Osman-bin-nasir/restaurant-management-system
+repo_label: Team source
+demo: https://resto-sigma-nine.vercel.app/
+demo_label: Demo sign-in
 image: restro.webp
 width: 1180
 height: 582

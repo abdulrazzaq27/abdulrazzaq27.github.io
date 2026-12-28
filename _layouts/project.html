@@ -5,9 +5,9 @@ layout: default
   <a href="{{ '/' | relative_url }}#projects">{% include icon.html name="back" %} All projects</a>
   <p class="category">{{ page.category }} · {{ page.status }}</p>
   <h1>{{ page.title }}</h1>
-  <p class="lead">{{ page.description }}</p>
+  <p class="lead">{{ page.intro | default: page.description | escape }}</p>
   <p class="stack">{{ page.stack }}</p>
-  {% if page.demo or page.repo %}
+  {% if page.demo or page.repo_url %}
   <div class="project-links">{% include project-links.html item=page %}</div>
   {% endif %}
   {% if page.image %}

@@ -1,25 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% assign title = page.title %}
-  {% if page.collection == 'projects' %}
-    {% assign title = page.title | append: ' – ' | append: page.category | append: ' | ' | append: site.name %}
+  {% assign description = page.seo_description | default: page.description %}
+  {% if page.url == '/' %}
+    {% assign title = site.name | append: ' | ' | append: site.role %}
+    {% assign description = site.description %}
+  {% elsif page.collection == 'projects' %}
+    {% assign title = page.seo_title | default: page.title | append: ' | ' | append: site.name %}
   {% endif %}
   <title>{{ title | escape }}</title>
-  <meta name="description" content="{{ page.description | escape }}">
+  {% if description %}
+  <meta name="description" content="{{ description | escape }}">
+  {% endif %}
   {% if page.noindex %}
   <meta name="robots" content="noindex">
   {% else %}
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% assign canonical_url = page.url | absolute_url %}
+  <link rel="canonical" href="{{ canonical_url | escape }}">
   {% include seo.html %}
   {% endif %}
   <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preload" href="{{ '/assets/geist.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <script>
     try {
-      if (localStorage.getItem('orbit-theme') === 'light') document.documentElement.dataset.theme = 'light';
+      if (localStorage.getItem('orbit-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">

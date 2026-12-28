@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.name }} ({{ site.handle }})
+
+> {{ site.description }}
+
+## Profile
+
+{{ site.education.degree }} at {{ site.education.college }} ({{ site.education.abbreviation }}), affiliated with {{ site.education.university }}. Expected graduation {{ site.education.expected_graduation }}.
+
+Areas of work include {{ site.expertise | join: ', ' }}.
+
+- [Portfolio]({{ '/' | absolute_url }})
+- [GitHub]({{ site.github_profile }})
+- [LinkedIn]({{ site.linkedin }})
+- [LeetCode]({{ site.leetcode }})
+- [X]({{ site.x_profile }})
+
+## Project case studies
+
+{% assign projects = site.projects | sort: 'order' -%}
+{% for project in projects -%}
+{% unless project.noindex -%}
+- [{{ project.seo_title | default: project.title }} ({{ project.status }})]({{ project.url | absolute_url }})
+{% endunless -%}
+{% endfor -%}

@@ -1,12 +1,19 @@
 ---
 title: SPARK
+seo_title: SPARK – AI Receipt Processing for Startup Finance
+seo_description: Abdul Razzaq contributed receipt extraction, duplicate detection and PostgreSQL retrieval to SPARK, a live finance platform for startup teams.
 order: 2
 category: Financial operations
 status: Live
-description: I built receipt processing and dashboards that help startup teams track spending and cash runway without retyping invoices into a spreadsheet.
-stack: React · Node.js · PostgreSQL · Docker · AWS
-repo: SPARK
+description: I contributed receipt processing and dashboards to SPARK so startup teams can track spending and cash runway without retyping receipts.
+intro: SPARK helps startup teams turn receipts from Telegram and WhatsApp into a ledger they can review. As a full-stack contributor, I worked on receipt extraction and deduplication, built React dashboards, and used PostgreSQL and pgvector for transaction retrieval.
+stack: React · Node.js · PostgreSQL · pgvector · Docker · AWS
+software_type: WebApplication
+software_credit: contributor
+repo_url: https://github.com/Osman-bin-nasir/SPARK
+repo_label: Team source
 demo: https://www.sparkmetrics.online/
+demo_label: Product site
 image: spark.webp
 width: 1360
 height: 850
@@ -16,7 +23,7 @@ alt: SPARK’s landing page showing a sample cash balance, monthly spending and 
 
 Receipts arrive in team chats, often as photos or forwarded files. Asking every employee to maintain a shared spreadsheet creates a second job, and two people forwarding the same receipt can inflate the total.
 
-As a full-stack contributor, I integrated Telegram and WhatsApp webhooks with an extraction pipeline. It reads the vendor, amount and category from a receipt. Low-confidence records can go to a person for review.
+I integrated Telegram and WhatsApp webhooks with an extraction pipeline. It reads the vendor, amount and category from a receipt. Low-confidence records can go to a person for review.
 
 ## Catching duplicates
 
