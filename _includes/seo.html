@@ -1,53 +1,122 @@
 {% if site.google_site_verification %}
 <meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">
 {% endif %}
+{% if page.image %}
+  {% assign image_url = page.image | prepend: '/assets/' | absolute_url %}
+  {% assign image_width = page.width %}
+  {% assign image_height = page.height %}
+  {% assign image_alt = page.alt %}
+{% else %}
+  {% assign image_url = '/assets/preview.png' | absolute_url %}
+  {% assign image_width = 1200 %}
+  {% assign image_height = 630 %}
+  {% assign image_alt = site.name | append: '’s Orbit portfolio homepage with his portrait and orbital navigation' %}
+{% endif %}
 <meta property="og:title" content="{{ title | escape }}">
-<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:description" content="{{ description | escape }}">
 <meta property="og:type" content="{% if page.collection == 'projects' %}article{% else %}profile{% endif %}">
-<meta property="og:url" content="{{ page.url | absolute_url }}">
-<meta property="og:site_name" content="{{ site.name }}">
-<meta property="og:image" content="{{ '/assets/preview.png' | absolute_url }}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ site.name }} — {{ site.role }} in {{ site.location }}">
+<meta property="og:url" content="{{ canonical_url | escape }}">
+<meta property="og:site_name" content="{{ site.name | escape }}">
+<meta property="og:image" content="{{ image_url | escape }}">
+<meta property="og:image:width" content="{{ image_width }}">
+<meta property="og:image:height" content="{{ image_height }}">
+<meta property="og:image:alt" content="{{ image_alt | escape }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ title | escape }}">
-<meta name="twitter:description" content="{{ page.description | escape }}">
-<meta name="twitter:image" content="{{ '/assets/preview.png' | absolute_url }}">
+<meta name="twitter:description" content="{{ description | escape }}">
+<meta name="twitter:image" content="{{ image_url | escape }}">
+<meta name="twitter:image:alt" content="{{ image_alt | escape }}">
+{% assign home_url = '/' | absolute_url %}
+{% assign person_id = home_url | append: '#person' %}
+{% assign website_id = home_url | append: '#website' %}
+{% assign software_id = canonical_url | append: '#software' %}
+{% capture person_description -%}
+{{ site.description }} He is pursuing a {{ site.education.degree }} at {{ site.education.college }} ({{ site.education.abbreviation }}), which is affiliated with {{ site.education.university }}. Expected graduation is {{ site.education.expected_graduation }}.
+{%- endcapture %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": "{{ site.url }}/#person",
+      "@id": {{ person_id | jsonify }},
       "name": {{ site.name | jsonify }},
+      "alternateName": {{ site.handle | jsonify }},
       "jobTitle": {{ site.role | jsonify }},
-      "url": "{{ site.url }}/",
-      "image": "{{ site.url }}/assets/abdul.webp",
-      "homeLocation": {"@type": "Place", "name": {{ site.location | jsonify }}},
-      "sameAs": [{{ site.github_profile | jsonify }}, {{ site.linkedin | jsonify }}]
+      "description": {{ person_description | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "image": {{ '/assets/abdul.webp' | absolute_url | jsonify }},
+      "homeLocation": {
+        "@type": "City",
+        "name": {{ site.location.city | jsonify }},
+        "containedInPlace": {"@type": "Country", "name": {{ site.location.country | jsonify }}}
+      },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": {{ site.education.college | jsonify }},
+        "alternateName": {{ site.education.abbreviation | jsonify }}
+      },
+      "knowsAbout": {{ site.expertise | jsonify }},
+      "sameAs": [
+        {{ site.github_profile | jsonify }},
+        {{ site.linkedin | jsonify }},
+        {{ site.leetcode | jsonify }},
+        {{ site.x_profile | jsonify }}
+      ]
     },
     {
       "@type": "WebSite",
-      "@id": "{{ site.url }}/#website",
+      "@id": {{ website_id | jsonify }},
       "name": {{ site.name | jsonify }},
-      "url": "{{ site.url }}/",
-      "publisher": {"@id": "{{ site.url }}/#person"}
+      "alternateName": {{ site.handle | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "url": {{ home_url | jsonify }},
+      "publisher": {"@id": {{ person_id | jsonify }}}
     },
     {
       {% if page.collection == 'projects' %}
       "@type": "Article",
-      "headline": {{ title | jsonify }},
-      "author": {"@id": "{{ site.url }}/#person"},
+      "@id": {{ canonical_url | append: '#article' | jsonify }},
+      "headline": {{ page.seo_title | default: page.title | jsonify }},
+      "author": {"@id": {{ person_id | jsonify }}},
+      "mainEntityOfPage": {{ canonical_url | jsonify }},
+      {% if page.software_type %}
+      "about": {"@id": {{ software_id | jsonify }}},
+      {% endif %}
+      {% if page.image %}
+      "image": {{ image_url | jsonify }},
+      {% endif %}
+      {% if page.repo_url %}
+      "citation": {{ page.repo_url | jsonify }},
+      {% endif %}
       {% else %}
       "@type": "ProfilePage",
-      "mainEntity": {"@id": "{{ site.url }}/#person"},
+      "@id": {{ canonical_url | append: '#profile' | jsonify }},
+      "name": {{ title | jsonify }},
+      "mainEntity": {"@id": {{ person_id | jsonify }}},
       {% endif %}
-      "url": "{{ page.url | absolute_url }}",
-      "description": {{ page.description | jsonify }},
-      "isPartOf": {"@id": "{{ site.url }}/#website"}
+      "url": {{ canonical_url | jsonify }},
+      "description": {{ description | jsonify }},
+      "isPartOf": {"@id": {{ website_id | jsonify }}}
     }
+    {% if page.collection == 'projects' and page.software_type %}
+    ,{
+      "@type": {{ page.software_type | jsonify }},
+      "@id": {{ software_id | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "description": {{ description | jsonify }},
+      {% if page.demo %}
+      "url": {{ page.demo | jsonify }},
+      {% endif %}
+      {% if page.software_type == 'SoftwareSourceCode' and page.repo_url %}
+      "codeRepository": {{ page.repo_url | jsonify }},
+      {% endif %}
+      {% if page.software_credit %}
+      {{ page.software_credit | jsonify }}: {"@id": {{ person_id | jsonify }}},
+      {% endif %}
+      "creativeWorkStatus": {{ page.status | jsonify }}
+    }
+    {% endif %}
   ]
 }
 </script>

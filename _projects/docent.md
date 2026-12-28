@@ -1,11 +1,16 @@
 ---
 title: Docent
+seo_title: Docent – Voice AI Simulator for Paediatric History-Taking
+seo_description: Abdul Razzaq is developing Docent, a voice AI simulator for medical students to practise paediatric history-taking with a fictional parent or guardian.
 order: 1
 category: Medical education
 status: In development
 tagline: A simulated consultation, one question at a time.
 description: I’m working on a voice simulator where medical students can practise taking a child’s history by interviewing a fictional parent or guardian.
-stack: Voice AI · Conversation design
+intro: I’m developing Docent, a voice AI simulator for paediatric history-taking. Medical students practise spoken follow-up questions with a fictional parent or guardian. My work focuses on keeping the conversation consistent with the fictional case.
+stack: Next.js · TypeScript · Gemini Live · Conversation design
+software_type: SoftwareApplication
+software_credit: contributor
 ---
 ## Practising the follow-up question
 

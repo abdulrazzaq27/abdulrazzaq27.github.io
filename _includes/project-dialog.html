@@ -9,7 +9,7 @@
   <div class="notes">
     <p class="tag">{{ item.category }} · {{ item.status }}</p>
     <h2 id="title-{{ item.slug }}">{{ item.title }}</h2>
-    <p>{{ item.description }}</p>
+    <p>{{ item.intro | default: item.description | escape }}</p>
     <p class="stack">{{ item.stack }}</p>
     <div class="project-links">
       <a href="{{ item.url | relative_url }}">Open full case study {% include icon.html name="out" %}</a>

@@ -428,6 +428,14 @@ footer p,
 .email {
   color: var(--accent);
 }
+.bio p a,
+.prose p a,
+.notes p a {
+  display: inline;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 .stack {
   font-size: 0.9rem;
 }

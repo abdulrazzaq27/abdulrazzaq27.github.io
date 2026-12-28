@@ -1,7 +1,5 @@
 ---
 layout: default
-title: Abdul Razzaq | Software Engineer & Full-Stack Developer
-description: Abdul Razzaq is a full-stack software engineer in Hyderabad, India. Explore his projects, his backend work on Forklore and his résumé.
 ---
 <div class="hero wrap">
   <div class="system">
@@ -45,20 +43,20 @@ description: Abdul Razzaq is a full-stack software engineer in Hyderabad, India.
     <img
       class="photo"
       src="{{ '/assets/abdul.webp' | relative_url }}"
-      alt="{{ site.name }}"
+      alt="Portrait of {{ site.name | escape }}"
       width="1280"
       height="1126"
       fetchpriority="high"
     />
     <div class="identity">
       <h1>{{ site.name }}</h1>
-      <p class="role">{{ site.role }}</p>
+      <p class="role">{{ site.role | escape }}</p>
       <div class="meta">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
           <circle cx="12" cy="10" r="2.6" />
         </svg>
-        {{ site.location }}
+        {{ site.location.city }}, {{ site.location.country }}
       </div>
       <div class="actions">
         <a class="cta" href="#projects">
@@ -177,17 +175,23 @@ description: Abdul Razzaq is a full-stack software engineer in Hyderabad, India.
   <h2>About me</h2>
   <div>
     <p>
-      I’m Abdul, a software engineer based in {{ site.location }}. I like problems that take me from a
-      database decision to a user’s screen. If two people forward the same receipt, for example, a
-      founder should still see one expense.
+      I’m {{ site.name }} ({{ site.handle }}), a full-stack software engineer and applied AI developer
+      based in {{ site.location.city }}, {{ site.location.country }}. I’m developing a conversational
+      voice simulator in <a href="{{ '/projects/docent/' | relative_url }}">Docent</a> and have
+      contributed receipt extraction and natural-language transaction search to
+      <a href="{{ '/projects/spark/' | relative_url }}">SPARK</a>.
+    </p>
+    <p>
+      I’ve solved 200+ problems on <a href="{{ site.leetcode }}">LeetCode</a>. You can also find me on
+      <a href="{{ site.x_profile }}">X</a>.
     </p>
     <h3 id="education">Education</h3>
     <p>
-      B.E. in Computer Science and Engineering
+      {{ site.education.degree }}
       <br />
-      Muffakham Jah College of Engineering and Technology
+      {{ site.education.college }} ({{ site.education.abbreviation }})
       <br />
-      Osmania University · Expected June 2027
+      Affiliated with {{ site.education.university }} · Expected graduation {{ site.education.expected_graduation }}
     </p>
   </div>
 </section>

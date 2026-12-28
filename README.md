@@ -2,8 +2,9 @@
 
 The Orbit portfolio runs on GitHub Pages with Jekyll. It includes a responsive homepage, five project case studies and a PDF résumé.
 
-- Edit the homepage in `index.html`, skills in `_data/skills.yml` and links in `_config.yml`.
-- Update a project in `_projects/`. Its front matter powers the homepage card and its Markdown powers the case study preview and standalone page.
+- Edit the homepage in `index.html`, skills in `_data/skills.yml`, and profile details and links in `_config.yml`.
+- Update a project in `_projects/`. Its front matter supplies the card summary, case study intro, SEO metadata, and evidence links. Its Markdown supplies the technical write-up for the dialog and standalone page.
+- Jekyll generates `/llms.txt` from the profile settings and project collection as an experimental directory of canonical links.
 - To replace the résumé, update the PDF under `assets/` or set a new path in `_config.yml`. Both résumé links open the PDF in a new tab.
 - `_review/` contains the PR screenshots and is excluded from the published site.
 
